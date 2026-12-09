@@ -18,11 +18,12 @@ Consultadd Public Services (CAPS) go-to-market research for the US private marke
 | `index.html` | The full interactive artifact (self-contained) |
 | `companies.csv` | 272 organizations: platform, access model, registration URL, scores, tier |
 | `deep_dive.csv` | Per-company IT leaders, procurement channel, IT estate, 24-month needs, spend estimate, CAPS play, sources |
+| `it_leaders_patch.csv` | IT leaders added in the final research pass (70 companies); already merged into index.html, pending merge into deep_dive.csv |
 | `competitors.csv` | 28 competitors in three tiers |
 | `indian_american_decision_makers.csv` | 33 named executives with public association roles |
 | `START_HERE.md` | 30-day execution order |
 
 ## Method and limits
-Inclusion rule: private-sector organization, revenue >= $500M or >= 1,000 employees, with a public supplier registration page, procurement portal or supplier-diversity program. Verification level is stated per row. IT-leader names come only from public sources (press releases, leadership pages, SEC filings, conference bios); no LinkedIn scraping and no personal contact details are stored. 196 of 272 companies have a named IT leader; the rest are flagged "not found in public sources yet". IT-spend figures are revenue × industry benchmark (utilities 2–4%, healthcare 4–7%, financial 6–10%, retail/manufacturing/logistics 2–3%, education 4–6%) with 15–20% treated as externally addressable; the assumption is stated in each row.
+Inclusion rule: private-sector organization, revenue >= $500M or >= 1,000 employees, with a public supplier registration page, procurement portal or supplier-diversity program. Verification level is stated per row. IT-leader names come only from public sources (press releases, leadership pages, SEC filings, Form 990s, conference bios); no LinkedIn scraping and no personal contact details are stored. **266 of 272 companies have a named IT leader.** The six without: ALLETE (CIO role open), PacifiCorp (IT at parent BHE; CIO retired 2025, no successor named), Chewy (CTO retired Feb 2026, no successor named), Gilead (new CIO Apr 2025 not named in filings), Nucor (IT run by Nucor Business Technology division, head not publicly named), Catholic Charities USA (IT decentralized across 167 member agencies). IT-spend figures are revenue × industry benchmark with 15–20% treated as externally addressable; the assumption is stated in each row.
 
-Known corporate changes to apply: Comerica absorbed into Fifth Third (Sept 2026); Steelcase into HNI; Webster Bank being acquired by Santander.
+Corporate changes applied: Comerica → Fifth Third (Sept 2026); Steelcase → HNI (Dec 2025); Webster Bank → Santander US (2026).
