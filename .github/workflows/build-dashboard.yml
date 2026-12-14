@@ -1,0 +1,32 @@
+name: Build consolidated dashboard
+on:
+  push:
+    branches: [main]
+    paths:
+      - plan-action.js
+      - build-dashboard.py
+      - .github/workflows/build-dashboard.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dashboard-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Embed Plan in action
+        run: python3 -I build-dashboard.py
+      - name: Check JavaScript
+        run: node --check plan-action.js
+      - name: Commit generated dashboard
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          if ! git diff --cached --quiet; then
+            git commit -m 'Build consolidated dashboard with Plan in action'
+            git push
+          fi
